@@ -8,6 +8,8 @@ cd "$(dirname "$0")/.."
 
 rm -rf dist src/generated
 
+export RUSTFLAGS="${RUSTFLAGS-} --remap-path-prefix=$HOME=~ --remap-path-prefix=$(dirname "$PWD")=."
+
 cargo build --locked --release --target wasm32-unknown-unknown --manifest-path wasm/Cargo.toml
 wasm-bindgen --target web --omit-default-module-path --out-dir src/generated \
 	wasm/target/wasm32-unknown-unknown/release/rin_transport.wasm

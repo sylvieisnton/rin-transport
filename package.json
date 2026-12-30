@@ -1,10 +1,16 @@
 {
-	"name": "rin-transport",
+	"name": "@sylvieisnton/rin-transport",
 	"version": "0.1.0",
 	"description": "proxy transport that speaks the rin protocol from the browser",
 	"license": "Apache-2.0",
 	"author": "Sylvia Calabrese",
-	"private": true,
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/sylvieisnton/rin-transport.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"type": "module",
 	"exports": {
 		".": {
@@ -17,6 +23,7 @@
 	],
 	"scripts": {
 		"build": "sh scripts/build.sh",
+		"prepublishOnly": "bun run build && bun run typecheck",
 		"typecheck": "tsc --noEmit",
 		"format": "prettier --write src *.json",
 		"format:check": "prettier --check src *.json"

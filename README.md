@@ -1,4 +1,4 @@
-# rin-transport
+# @sylvieisnton/rin-transport
 
 A browser proxy transport that speaks the Rin protocol. It implements
 the `ProxyTransport` interface from `@mercuryworkshop/proxy-transports`, so it
@@ -15,8 +15,12 @@ page -> libcurl.js -> rin-core (wasm) -> WebSocket -> rin-server -> destination
 
 ## Usage
 
+```sh
+bun add @sylvieisnton/rin-transport
+```
+
 ```ts
-import { RinClient } from 'rin-transport';
+import { RinClient } from '@sylvieisnton/rin-transport';
 
 const transport = new RinClient({
 	url: 'wss://relay.example/chat',
